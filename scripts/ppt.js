@@ -26,6 +26,7 @@
 
     opcionesDeJuego.forEach((boton) => {
         boton.addEventListener('click', () => {
+            window.GameSounds?.click();
             const jugador = boton.dataset.eleccion;
             if (!opciones.includes(jugador)) return;
 
@@ -34,15 +35,18 @@
 
             if (jugador === computadora) {
                 mensaje = '¡Empate!';
+                window.GameSounds?.empate();
             } else if (
                 (jugador === 'piedra' && computadora === 'tijera') ||
                 (jugador === 'papel' && computadora === 'piedra') ||
                 (jugador === 'tijera' && computadora === 'papel')
             ) {
                 mensaje = '¡Ganaste esta ronda!';
+                window.GameSounds?.victoria();
                 marcadorJugador += 1;
             } else {
                 mensaje = 'La computadora gana esta ronda.';
+                window.GameSounds?.derrota();
                 marcadorComputadora += 1;
             }
 
@@ -56,6 +60,7 @@
     });
 
     botonReiniciar.addEventListener('click', () => {
+        window.GameSounds?.click();
         marcadorJugador = 0;
         marcadorComputadora = 0;
         puntosJugador.textContent = '0';

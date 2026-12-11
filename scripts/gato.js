@@ -28,16 +28,19 @@ function jugar(evento) {
 
     tablero[indice] = jugadorActual;
     casilla.textContent = jugadorActual;
+    window.GameSounds?.click();
     casilla.classList.add(`marca-${jugadorActual.toLowerCase()}`);
     casilla.setAttribute("aria-label", `Casilla ${indice + 1}, ${jugadorActual}`);
 
     if (hayGanador(jugadorActual)) {
+        window.GameSounds?.victoria();
         estado.textContent = `¡${jugadorActual} gana la partida!`;
         partidaTerminada = true;
         return;
     }
 
     if (tablero.every(Boolean)) {
+        window.GameSounds?.empate();
         estado.textContent = "Empate. ¡Buena partida!";
         partidaTerminada = true;
         return;
@@ -48,6 +51,7 @@ function jugar(evento) {
 }
 
 function reiniciarPartida() {
+    window.GameSounds?.click();
     tablero.fill("");
     jugadorActual = "X";
     partidaTerminada = false;

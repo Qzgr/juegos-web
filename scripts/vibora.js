@@ -116,16 +116,19 @@
             cabeza.y >= filas ||
             cuerpo.some((segmento) => segmento.x === cabeza.x && segmento.y === cabeza.y)
         ) {
+            window.GameSounds?.derrota();
             detenerJuego(`¡Fin del juego! Puntuación: ${puntos}. Presiona Reiniciar para volver a jugar.`);
             return;
         }
 
         serpiente.unshift(cabeza);
         if (comioFruta) {
+            window.GameSounds?.comer();
             puntos += 1;
             actualizarMarcador();
             fruta = generarFruta();
             if (!fruta) {
+                window.GameSounds?.victoria();
                 detenerJuego(`¡Ganaste! Completaste el tablero con ${puntos} puntos.`);
                 dibujar();
                 return;
@@ -194,13 +197,17 @@
     });
 
     botonIniciar.addEventListener('click', () => {
+        window.GameSounds?.click();
         if (temporizador) {
             pausarJuego();
         } else {
             iniciarJuego();
         }
     });
-    botonReiniciar.addEventListener('click', reiniciarJuego);
+    botonReiniciar.addEventListener('click', () => {
+        window.GameSounds?.click();
+        reiniciarJuego();
+    });
 
     reiniciarJuego();
 })();
