@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#0b1020" />
+        <title>Reto de Java | JavaPlay</title>
+        <link rel="stylesheet" href="../styles/styles.css" />
+        <link rel="stylesheet" href="../styles/quiz-java.css" />
+        <script src="../scripts/sounds.js" defer></script>
+        <script src="../scripts/quiz-java.js" defer></script>
+    </head>
+    <body class="pagina-quiz">
+        <header class="encabezado">
+            <a href="../index.html" class="logo">Juegos de <span>JAVA</span></a>
+            <nav aria-label="Navegación principal">
+                <a href="../index.html">Volver al catálogo</a>
+            </nav>
+        </header>
+
+        <main class="quiz-principal">
+            <section class="juego-quiz" aria-labelledby="titulo-quiz">
+                <p class="etiqueta">CONOCIMIENTO DE PROGRAMACIÓN</p>
+                <h1 id="titulo-quiz">Reto de Java</h1>
+
+                <div class="quiz-progreso">
+                    <span id="contadorQuiz">Pregunta 1 de 8</span>
+                    <strong id="puntajeQuiz">Puntos: 0</strong>
+                </div>
+
+                <div class="quiz-pregunta" id="quizPregunta">
+                    <h2 id="textoPregunta"></h2>
+                    <div class="quiz-opciones" id="opcionesQuiz" role="group" aria-label="Opciones de respuesta"></div>
+                    <p class="quiz-feedback" id="feedbackQuiz" aria-live="polite"></p>
+                    <button id="siguienteQuiz" type="button" hidden>Siguiente pregunta</button>
+                </div>
+
+                <div class="quiz-final" id="quizFinal" hidden>
+                    <div class="quiz-icono" aria-hidden="true">☕</div>
+                    <h2>¡Reto terminado!</h2>
+                    <p id="resultadoFinal"></p>
+                    <button id="reiniciarQuiz" type="button">Jugar de nuevo</button>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
